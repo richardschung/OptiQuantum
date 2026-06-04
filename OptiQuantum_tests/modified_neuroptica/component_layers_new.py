@@ -9,7 +9,7 @@ from xmlrpc.client import boolean
 import numpy as np
 from numba import jit, prange
 
-from neuroptica.components_new import MZI, MZI_delay, OpticalComponent, PhaseShifter, _get_mzi_partial_transfer_matrices
+from modified_neuroptica.components_new import MZI, MZI_delay, OpticalComponent, PhaseShifter, _get_mzi_partial_transfer_matrices
 from neuroptica.settings import NP_COMPLEX
 
 def mzi_uncertainties(p_waveguide_indices, p_ref_value_theta, p_ref_value_phi, p_i):

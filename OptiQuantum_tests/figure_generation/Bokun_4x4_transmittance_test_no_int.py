@@ -124,10 +124,10 @@ def main():
     plt.tight_layout()
     #plt.show()
 
-    plt.savefig(f'figures_set1/transmittance_vs_random_loss_Bokun_1000_samples.png')
+    plt.savefig(f'figures_set1/transmittance_vs_random_loss_Diamond_1000_samples.png')
 
     #Save Data
-    np.savetxt(f'figures_set1/transmittance_vs_random_phases_Bokun_1000samples.txt',transmittances)
+    np.savetxt(f'figures_set1/transmittance_vs_random_phases_Diamond_1000samples.txt',transmittances)
 
 
     timer.toc()

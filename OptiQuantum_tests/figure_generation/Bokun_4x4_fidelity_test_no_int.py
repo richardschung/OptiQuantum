@@ -132,10 +132,10 @@ def main():
             # plt.title(f'{self.N}$\\times${self.N} {self.topology}', fontsize=labels_size)
             plt.tight_layout()
 
-            plt.savefig(f'figures_set1/fidelity_vs_random_phases_Bokun_1000samples_MZI_{n}.png')
+            plt.savefig(f'figures_set1/fidelity_vs_random_phases_Diamond_1000samples_MZI_{n}.png')
 
             #Save Data
-            np.savetxt(f'figures_set1/fidelity_vs_random_phases_Bokun_1000samples_MZI_{n}.txt',fidels)
+            np.savetxt(f'figures_set1/fidelity_vs_random_phases_Diamond_1000samples_MZI_{n}.txt',fidels)
             
             mzi.theta = np.pi #Restore bar state to MZI under test
             mzi.phi = np.pi

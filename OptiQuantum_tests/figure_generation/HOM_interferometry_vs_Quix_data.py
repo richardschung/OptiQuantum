@@ -41,6 +41,8 @@ def main():
     sigma = (2*np.pi)*(3*(10**8))/(wavelength**2)*dlambda #Conversion to frequency uncertainty
 
     coincs = 2*HOM_simple(mesh, m, n, m, n, taus, sigma)
+
+    print(taus[np.argmin(abs(coincs-0.5))]*10**12)
     
     #Plotting code from ONN_Simulation_Class.py
     labels_size = 14
@@ -59,8 +61,9 @@ def main():
     # Plot Loss + Phase uncert accuracies
     # plt.pcolor(self.loss_dB, self.phase_uncert_theta, self.accuracy_LPU, vmin=100/(self.N+1)*0, vmax=100, cmap=cmap, rasterized=True)
     plt.figure(figsize=(6.95, 5.03)) # compress the graph (around) quarter in size, by cutting top half and compress horizontally
-    plt.plot(lengths,coincs,label='Modeled HOM curve')
-    plt.plot(quix[0],quix[1],'ro',label='Experimental data[13]')
+    # plt.plot(lengths,coincs,label='Modeled HOM curve')
+    # plt.plot(quix[0],quix[1],'ro',label='Experimental data[24]')
+    plt.plot(taus*(10**12),coincs,label='Test')
     
     ax = plt.gca()
     ax.yaxis.set_major_formatter(FormatStrFormatter('%.2f'))
@@ -76,11 +79,11 @@ def main():
     #cbar.set_label('Fidelity', fontsize=labels_size)
     # plt.title(f'{self.N}$\\times${self.N} {self.topology}', fontsize=labels_size)
     plt.tight_layout()
-    #plt.show()
+    plt.show()
 
     timer.toc()
     
-    plt.savefig(f'figures_set1/Update November 19/HOM_vs_Quix_v5.eps')
+    #plt.savefig(f'figures_set1/Update February 23/HOM_vs_Quix_v6.eps')
 
 if __name__ == '__main__':
     main()

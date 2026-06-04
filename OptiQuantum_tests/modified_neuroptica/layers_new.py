@@ -10,7 +10,7 @@ Edit: 2022.10.13 by Bokun Zhao (bokun.zhao@mail.mcgill.ca)
 from math import floor
 import numpy as np
 
-from neuroptica.component_layers_new import MZIDelayLayer, OpticalMeshNew, PhaseShifterLayer
+from modified_neuroptica.component_layers_new import MZIDelayLayer, OpticalMeshNew, PhaseShifterLayer
 from neuroptica.nonlinearities import Nonlinearity
 from neuroptica.settings import NP_COMPLEX
 

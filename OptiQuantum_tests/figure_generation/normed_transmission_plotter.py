@@ -5,25 +5,31 @@ import sys
 from matplotlib import rc
 from matplotlib.ticker import FormatStrFormatter
 from pytictoc import TicToc
-from strawberryfields.decompositions_new import triangular_symmetric
 
 sys.path.append('../../')
 from neuroptica.layers_new import flipped_ReckLayer
 from neuroptica.component_layers_new import MZIDelayLayer, PhaseShifterLayer
 from neuroptica.components_new import MZI_delay
 
+sys.path.append('../')
+from modified_strawberry.decompositions_new import triangular_symmetric
+
 def main():
     timer = TicToc()
     timer.tic()
 
-    max_dB = 0.5
-    step_size_dB = 0.05
-    n_dB = int(max_dB/step_size_dB) + 1
-    losses_dB = np.linspace(0,max_dB,n_dB)
+    # max_dB = 0.5
+    # step_size_dB = 0.05
+    # n_dB = int(max_dB/step_size_dB) + 1
+    # losses_dB = np.linspace(0,max_dB,n_dB)
+
+    n_dB = 51
+    effics = np.linspace(0,1,n_dB)
+    losses_dB = -10*np.log10(effics)
     
     #Get original data
-    unnormed_transmittances = np.loadtxt(f'figures_set1/transmittance_1_2_vs_mean_loss_Reck_1000samples_1Haar_loss_diff_002_new_loss.txt')
-    norms = np.loadtxt(f'figures_set1/transmittance_1_2_no_err_Reck_1Haar_new_loss.txt')
+    unnormed_transmittances = np.loadtxt(f'figures_set1/Update April 1/transmittance_1_2_vs_mean_loss_Clements_1000_samples_1Haar_loss_diff_002_full_domain.txt')
+    norms = np.loadtxt(f'figures_set1/transmittance_1_2_no_err_Clements_1Haar_new_loss.txt')
     transmittances = unnormed_transmittances/norms
     print(transmittances)
     
@@ -44,13 +50,13 @@ def main():
     # Plot Loss + Phase uncert accuracies
     # plt.pcolor(self.loss_dB, self.phase_uncert_theta, self.accuracy_LPU, vmin=100/(self.N+1)*0, vmax=100, cmap=cmap, rasterized=True)
     plt.figure(figsize=(6.95, 5.03)) # compress the graph (around) quarter in size, by cutting top half and compress horizontally
-    plt.plot(losses_dB,transmittances.T[0],"s-",label="Inputs 1 and 2")
-    plt.plot(losses_dB,transmittances.T[1],".-",label="Inputs 2 and 3")
-    plt.plot(losses_dB,transmittances.T[2],"o-",label="Inputs 3 and 4")
-    plt.plot(losses_dB,transmittances.T[3],"^-",label="Inputs 4 and 5")
-    plt.plot(losses_dB,transmittances.T[4],"v-",label="Inputs 5 and 6")
-    plt.plot(losses_dB,transmittances.T[5],"<-",label="Inputs 6 and 7")
-    plt.plot(losses_dB,transmittances.T[6],"^-",label="Inputs 7 and 8")
+    plt.plot(effics,transmittances.T[0],"s-",label="Inputs 1 and 2")
+    plt.plot(effics,transmittances.T[1],".-",label="Inputs 2 and 3")
+    plt.plot(effics,transmittances.T[2],"o-",label="Inputs 3 and 4")
+    plt.plot(effics,transmittances.T[3],"^-",label="Inputs 4 and 5")
+    plt.plot(effics,transmittances.T[4],"v-",label="Inputs 5 and 6")
+    plt.plot(effics,transmittances.T[5],"<-",label="Inputs 6 and 7")
+    plt.plot(effics,transmittances.T[6],"^-",label="Inputs 7 and 8")
     
     ax = plt.gca()
     ax.yaxis.set_major_formatter(FormatStrFormatter('%.2f'))
@@ -70,7 +76,7 @@ def main():
 
     timer.toc()
     
-    plt.savefig(f'figures_set1/norm_transmittance_1_2_vs_mean_loss_Reck_1000_samples_1Haar_loss_diff_002_new_loss.png')
+    plt.savefig(f'figures_set1/Update April 1/norm_transmittance_1_2_vs_mean_loss_Clements_1000_samples_1Haar_loss_diff_002_full_domain.png')
 
 if __name__ == '__main__':
     main()
