@@ -20,8 +20,8 @@ def main():
     #Mesh size
     N = 20
 
-    phase_std = 0.0325 #Standarrd deviation of phase in radians
-    mesh_type = 'Reck'
+    phase_std = 0.002 #Standarrd deviation of phase in radians
+    mesh_type = 'Clements'
 
     #Create Mesh
     if mesh_type == 'Clements':
@@ -45,7 +45,15 @@ def main():
     mesh_visibs = np.full((depth,height),np.nan)
     visib_samples = np.zeros(n_samples)
     
-
+    #Apply a covariance
+    alpha = 1.5
+    exps = np.append(np.arange(1,depth/2 + 1),np.arange(depth/2,0,-1))
+    alphas = alpha**exps
+    for i in range(len(mesh.layers)):
+        for mzi in mesh.layers[i]:
+            mzi.phase_uncert_theta = alphas[i]*mzi.phase_uncert_theta
+            mzi.phase_uncert_phi = alphas[i]*mzi.phase_uncert_phi
+    
     for i in range(len(mesh.layers)):
         print(i)
         for mzi in mesh.layers[i]:
@@ -103,10 +111,10 @@ def main():
     # plt.title(f'{self.N}$\\times${self.N} {self.topology}', fontsize=labels_size)
     plt.tight_layout()
 
-    plt.savefig(f'figures_set2/Update June 3/reck_20x20_mesh_visibs_sd_0_0325_loss_1.1dB_1000samples.png')
+    plt.savefig(f'figures_set2/Update June 9/clements_20x20_mesh_visibs_sd_0_0325_loss_1.1dB_1000samples_covar.png')
 
     #Save Data
-    np.savetxt(f'figures_set2/Update June 3/reck_20x20_mesh_visibs_sd_0_0325_loss_1.1dB_1000samples.txt',mesh_visibs)
+    np.savetxt(f'figures_set2/Update June 9/clements_20x20_mesh_visibs_sd_0_0325_loss_1.1dB_1000samples_covar.txt',mesh_visibs)
 
     timer.toc()
     if np.any(mesh_visibs < 0.9):

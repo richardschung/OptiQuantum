@@ -12,14 +12,14 @@ def main():
     n_phase = int(max_phase/step_size_phase) + 1
     phases = np.linspace(0,max_phase,n_phase)
 
-    fidels = np.loadtxt(f'figures_set1/fidelity_vs_mean_phases_Clements_8x8_1000samples_1Haar_unc_pi_32.txt')
+    fidels = np.loadtxt(f'figures_set1/fidelity_vs_mean_phases_Reck_8x8_1000samples_1Haars_unc_pi_32.txt')
 
     cmap='gist_heat'
 
     #Plotting code from ONN_Simulation_Class.py
-    labels_size = 14
+    labels_size = 24
     legend_size = 14
-    tick_size = 12
+    tick_size = 18
     contour_color = (0.36, 0.54, 0.66)
     contour_color2 = 'black'
     contour_linewidth = 3.5
@@ -40,9 +40,10 @@ def main():
     ax.xaxis.set_major_formatter(FormatStrFormatter('%.2f'))
     ax.tick_params(axis='both', which='minor', labelsize=tick_size)
     ax.tick_params(axis='both', which='major', labelsize=tick_size)
+    # ax.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8])
 
     plt.xlabel(r'Mean Error in $\theta$ (rad)', fontsize=labels_size)
-    plt.ylabel(r'Mean Error in $\phi$(rad)', fontsize=labels_size)
+    plt.ylabel(r'Mean Error in $\phi$ (rad)', fontsize=labels_size)
     cbar = plt.colorbar()
     cbar.ax.tick_params(labelsize=tick_size)
     cbar.set_label('Fidelity', fontsize=labels_size)
@@ -51,7 +52,7 @@ def main():
 
     #plt.show()
 
-    plt.savefig(f'figures_set1/Update October 26/fidelity_vs_mean_phases_Clements_8x8_1000samples_1Haar_unc_pi_32.png')
+    plt.savefig(f'figures_set2/Update June 29/fidelity_vs_mean_phases_Reck_8x8_1000samples_1Haar_unc_pi_32.svg')
 
 if __name__ == '__main__':
     main()

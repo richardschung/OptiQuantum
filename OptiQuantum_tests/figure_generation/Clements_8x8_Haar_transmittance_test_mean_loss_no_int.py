@@ -27,14 +27,14 @@ def main():
 
     n_Haars = 1
 
-    # max_dB = 0.5
-    # step_size_dB = 0.05
-    # n_dB = int(max_dB/step_size_dB) + 1
-    # losses_dB = np.linspace(0,max_dB,n_dB)
+    max_dB = 0.5
+    step_size_dB = 0.05
+    n_dB = int(max_dB/step_size_dB) + 1
+    losses_dB = np.linspace(0,max_dB,n_dB)
     
-    n_dB = 51
-    effics = np.linspace(0,1,n_dB)
-    losses_dB = -10*np.log10(effics)
+    # n_dB = 51
+    # effics = np.linspace(0,1,n_dB)
+    # losses_dB = -10*np.log10(effics)
 
     transmittances = np.zeros([n_dB,N-1,n_Haars])
     out1 = 0
@@ -60,7 +60,7 @@ def main():
         sz = np.shape(tlist)
         phase_data = [(tlist[i,2],tlist[i,3]) for i in range(sz[0])]
 
-        network = ClementsLayer(N, phases=phase_data, include_phase_shifter_layer=True,shifter_phases=localv,loss_diff=0.02)
+        network = ClementsLayer(N, phases=phase_data, include_phase_shifter_layer=True,shifter_phases=localv)
         mesh = network.mesh
 
         n_samples = 1000
@@ -134,10 +134,10 @@ def main():
     #plt.show()
 
 
-    plt.savefig(f'figures_set1/Update April 1/transmittance_1_2_vs_mean_loss_Clements_1000_samples_1Haar_loss_diff_002_full_domain.png')
+    plt.savefig(f'figures_set2/Update June 9/transmittance_1_2_vs_mean_loss_Clements_1000_samples_1Haar_loss_diff_002_full_domain.png')
 
     #Save Data
-    np.savetxt(f'figures_set1/Update April 1/transmittance_1_2_vs_mean_loss_Clements_1000_samples_1Haar_loss_diff_002_full_domain.txt',transmittances)
+    np.savetxt(f'figures_set2/Update June 9/transmittance_1_2_vs_mean_loss_Clements_1000_samples_1Haar_loss_diff_002_full_domain.txt',transmittances)
     timer.toc()
 
     

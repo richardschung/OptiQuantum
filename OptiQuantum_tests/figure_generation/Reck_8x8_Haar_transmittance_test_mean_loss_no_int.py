@@ -37,10 +37,10 @@ def main():
     losses_dB = -10*np.log10(effics)
 
     transmittances = np.zeros([n_dB,N-1,n_Haars])
-    out1 = 0
-    out2 = 1
-#    out1 = N-2
-#    out2 = N-1
+    # out1 = 0
+    # out2 = 1
+    out1 = N-2
+    out2 = N-1
     
     timer.tic()
 
@@ -60,7 +60,7 @@ def main():
         sz = np.shape(tlist)
         phase_data = [(tlist[i,2],tlist[i,3]) for i in range(sz[0])]
 
-        network = flipped_ReckLayer(N, phases=phase_data, include_phase_shifter_layer=True,shifter_phases=localv,loss_diff=0.02)
+        network = flipped_ReckLayer(N, phases=phase_data, include_phase_shifter_layer=True,shifter_phases=localv)
         mesh = network.mesh
 
         n_samples = 1000
@@ -68,6 +68,7 @@ def main():
         transmittance_samples = np.zeros([n_samples,N-1])
                 
         for i in range(n_dB):
+            print(i)
             if losses_dB[i] == -np.inf:
                 transmittance_samples[:,N-2-n] = 0
             else:
@@ -129,10 +130,10 @@ def main():
     #plt.show()
 
 
-    plt.savefig(f'figures_set1/Update April 1/transmittance_7_8_vs_mean_loss_Reck_1000_samples_1Haar_loss_diff_002_full_domain.png')
+    plt.savefig(f'figures_set2/Update June 9/transmittance_1_2_vs_mean_loss_Reck_1000_samples_1Haar_loss_diff_002_full_domain.png')
 
     #Save Data
-    np.savetxt(f'figures_set1/Update April 1/transmittance_7_8_vs_mean_loss_Reck_1000samples_1Haar_loss_diff_002_full_domain.txt',transmittances)
+    np.savetxt(f'figures_set2/Update June 9/transmittance_1_2_vs_mean_loss_Reck_1000samples_1Haar_loss_diff_002_full_domain.txt',transmittances)
     timer.toc()
 
     

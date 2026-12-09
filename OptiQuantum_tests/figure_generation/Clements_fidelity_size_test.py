@@ -24,9 +24,10 @@ def main():
 
     n_Haars = 1
 
-    phases = [0,0.4,0.8]
+    n_phases = 9
+    phases = np.linspace(0,0.8,n_phases)
 
-    fidels = np.zeros([3,3,n_Haars])
+    fidels = np.zeros([3,n_phases,n_Haars])
 
     timer.tic()
 
@@ -51,20 +52,28 @@ def main():
             n_samples = 1000
 
             fidel_samples = np.zeros(n_samples)
+
+            for layer in mesh.layers:
+                for mzi in layer:
+                    try:
+                        mzi.theta0 = mzi.theta
+                        mzi.phi0 = mzi.phi
+                    except AttributeError:
+                        pass
                     
-            for phase in phases:
+            for i in range(n_phases):
                 for sample in range(n_samples):
                     for layer_cur in mesh.layers:
                         for mzi_cur in layer_cur:
                             try:
-                                mzi_cur.phase_uncert_theta =  phase
-                                mzi_cur.phase_uncert_phi = phase
+                                mzi_cur.theta = mzi_cur.theta0 + phases[i]
+                                mzi_cur.phi = mzi_cur.phi0 + phases[i]
                                 mzi_cur.randomize_errors()
                             except AttributeError:
                                 pass
                                 
                     fidel_samples[sample] = fidelity(mesh, matrix)
-                fidels[exponent-2,int(phase/0.4),haar_num] = np.mean(fidel_samples)
+                fidels[exponent-2,i,haar_num] = np.mean(fidel_samples)
                 #print(fidels[i,j])
 
     fidels = np.mean(fidels,2)
@@ -108,10 +117,10 @@ def main():
     plt.tight_layout()
     #plt.show()
 
-    plt.savefig(f'figures_set1/Update December 30/fidelity_vs_random_phases_Clements_3_sizes.png')
+    plt.savefig(f'figures_set2/Update July 1/fidelity_vs_mean_phases_Clements_3_sizes_sd_pi_32.png')
 
     #Save Data
-    np.savetxt(f'figures_set1/Update December 30/fidelity_vs_random_phases_Clements_3_sizes.txt',fidels)
+    np.savetxt(f'figures_set2/Update July 1/fidelity_vs_mean_phases_Clements_3_sizes_sd_pi_32.txt',fidels)
     #np.savetxt(f'figures_set1/fidelity_vs_mean_phases_Clements_8x8_Haar.txt',matrix)
     timer.toc()
 
