@@ -309,7 +309,7 @@ def get_loss(loss_dB, loss_diff=0, rv='trunc_gauss'):
         loss_dB_cur = loss_dB + np.random.exponential(loss_diff)
         return loss_dB_cur
     elif rv == 'trunc_gauss':
-        loss_dB_cur = scipy.stats.truncnorm.rvs(0, np.inf, loss_dB, loss_diff)
+        loss_dB_cur = scipy.stats.truncnorm.rvs(-loss_dB / loss_diff, np.inf, loss_dB, loss_diff)
         return loss_dB_cur
     elif rv == 'gauss':
         loss_dB_cur = loss_dB + np.random.normal(0, loss_diff)
